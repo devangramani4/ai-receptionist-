@@ -15,3 +15,13 @@ CREATE TABLE IF NOT EXISTS calls (
   appointment_id INT NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS wa_messages (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  wa_id VARCHAR(100) UNIQUE,
+  phone VARCHAR(20) NOT NULL,
+  role ENUM('user','assistant') NOT NULL,
+  content TEXT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  INDEX (phone, id)
+);

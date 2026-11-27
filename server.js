@@ -5,6 +5,7 @@ import formbody from '@fastify/formbody';
 import websocket from '@fastify/websocket';
 import WebSocket from 'ws';
 import mysql from 'mysql2/promise';
+import whatsappAgent from './whatsapp.js';
 
 const E = process.env;
 const TZ = E.TZ_NAME || 'Asia/Kolkata';
@@ -97,6 +98,9 @@ await app.register(websocket);
 const esc = s => String(s).replace(/[<>&"']/g, c => `&#${c.charCodeAt(0)};`);
 
 app.get('/', async () => ({ ok: true }));
+
+// WhatsApp support agent (webhook: /whatsapp)
+await app.register(whatsappAgent, { db, freeSlots, book, nowLocal, tools, sendWhatsApp, E });
 
 // Twilio voice webhook -> answers immediately and streams audio to /media-stream
 app.all('/incoming-call', async (req, reply) => {
